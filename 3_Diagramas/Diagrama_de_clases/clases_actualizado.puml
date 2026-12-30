@@ -1,0 +1,131 @@
+@startuml clases_actualizado
+title Diagrama de clases actualizado - Sistema MURINUÑEZ
+skinparam classAttributeIconSize 0
+skinparam nodesep 45
+skinparam ranksep 55
+
+class Rol {
+  - nombre : String
+  - descripcion : String
+}
+class Usuario {
+  - cedula : String
+  - nombre : String
+  - contrasena : String
+  - activo : Boolean
+  + iniciarSesion() : Boolean
+}
+class Sucursal {
+  - codigo : String
+  - nombre : String
+  - direccion : String
+  + listarExistencias() : void
+}
+class Categoria {
+  - nombre : String
+  - descripcion : String
+}
+class Producto {
+  - codigo : String
+  - descripcion : String
+  - precioVenta : Real
+  + actualizarPrecio(nuevoPrecio : Real) : void
+}
+class Existencia {
+  - cantidad : Integer
+  - stockMinimo : Integer
+  + descontar(cantidad : Integer) : void
+  + aumentar(cantidad : Integer) : void
+}
+class Cliente {
+  - cedulaRuc : String
+  - nombre : String
+  - telefono : String
+  - limiteCredito : Real
+  + consultarSaldo() : Real
+}
+class Vehiculo {
+  - placa : String
+  - marca : String
+  - modelo : String
+  + consultarHistorial() : void
+}
+class Proveedor {
+  - ruc : String
+  - razonSocial : String
+  - telefono : String
+  + actualizarDatos() : void
+}
+class Venta {
+  - numero : String
+  - fecha : Date
+  - formaPago : String
+  - total : Real
+  - saldoPendiente : Real
+  + calcularTotal() : Real
+  + registrarAbono(monto : Real) : void
+}
+class DetalleVenta {
+  - cantidad : Integer
+  - precioUnitario : Real
+  + calcularSubtotal() : Real
+}
+class Abono {
+  - fecha : Date
+  - monto : Real
+}
+class Compra {
+  - numero : String
+  - fecha : Date
+  - total : Real
+  + registrarIngreso() : void
+}
+class DetalleCompra {
+  - cantidad : Integer
+  - costoUnitario : Real
+  + calcularSubtotal() : Real
+}
+class Transferencia {
+  - numero : String
+  - fecha : Date
+  + confirmar() : void
+}
+class DetalleTransferencia {
+  - cantidad : Integer
+}
+class OrdenServicio {
+  - numero : String
+  - fecha : Date
+  - tipoServicio : String
+  - costo : Real
+  - estado : String
+  + cerrarOrden() : void
+}
+
+Rol "1" -- "0..*" Usuario : se asigna a
+Sucursal "1" -- "1..*" Usuario : labora en
+Sucursal "1" *-- "0..*" Existencia : mantiene
+Producto "1" -- "0..*" Existencia : se registra en
+Categoria "1" -- "0..*" Producto : agrupa
+Cliente "1" -- "0..*" Venta : realiza
+Usuario "1" -- "0..*" Venta : registra
+Sucursal "1" -- "0..*" Venta : emite
+Venta "1" *-- "1..*" DetalleVenta : contiene
+DetalleVenta "0..*" -- "1" Producto : corresponde a
+Venta "1" *-- "0..*" Abono : recibe
+Usuario "1" -- "0..*" Abono : cobra
+Proveedor "1" -- "0..*" Compra : abastece
+Usuario "1" -- "0..*" Compra : ingresa
+Sucursal "1" -- "0..*" Compra : recibe
+Compra "1" *-- "1..*" DetalleCompra : contiene
+DetalleCompra "0..*" -- "1" Producto : corresponde a
+Sucursal "1" -- "0..*" Transferencia : origen
+Sucursal "1" -- "0..*" Transferencia : destino
+Usuario "1" -- "0..*" Transferencia : realiza
+Transferencia "1" *-- "1..*" DetalleTransferencia : contiene
+DetalleTransferencia "0..*" -- "1" Producto : corresponde a
+Cliente "1" -- "0..*" Vehiculo : posee
+Vehiculo "1" -- "0..*" OrdenServicio : recibe
+Usuario "1" -- "0..*" OrdenServicio : atiende
+Sucursal "1" -- "0..*" OrdenServicio : presta
+@enduml
