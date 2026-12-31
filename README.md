@@ -8,7 +8,7 @@ Práctica de la asignatura Herramientas de Programación, Universidad Técnica E
 
 | Carpeta | Qué contiene |
 |---|---|
-| `1_Informe` | Informe en Word |
+| `1_Informe` | Informe en Word y pdf |
 | `2_Scripts_SQL` | Scripts de PostgreSQL |
 | `3_Diagramas` | Diagrama de clases (PlantUML), modelo entidad-relación (Visual Paradigm) y modelo físico (pgAdmin 4) |
 | `4_Capturas_del_informe` | Capturas usadas en el informe |
